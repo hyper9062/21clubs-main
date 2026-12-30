@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var API = "https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games";
+  var API = "https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games";
   var LS = { token: "g21a_token", user: "g21a_user", role: "g21a_role", page: "g21a_page", theme: "g21a_theme" };
 
   /* ---------------- api ---------------- */

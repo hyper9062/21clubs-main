@@ -14,7 +14,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/ar-wallet/:path*", "destination": "https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games/ar-wallet/:path*" },
+    { "source": "/ar-wallet/:path*", "destination": "https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games/ar-wallet/:path*" },
     { "source": "/usdt-pay", "destination": "/usdt-pay.html" },
     { "source": "/account-change", "destination": "/account-change.html" },
     { "source": "/reset-password", "destination": "/reset-password.html" },

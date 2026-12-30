@@ -5,7 +5,7 @@
    different account can be added. The UPI "Add" tile on the stock page routes
    to an empty page; this sends it to the real UPI form instead. */
 (function () {
-  var API = "https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games";
+  var API = "https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games";
   var ID = "acct-tools-21";
   var TOAST_ID = "acct-toast-21";
   var ROUTE = "#/wallet/Withdraw";
