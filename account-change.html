@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Change payout account · 21 Clubs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e64340'/%3E%3Ctext x='16' y='22' font-size='13' font-family='monospace' fill='%23fff' text-anchor='middle' font-weight='bold'%3E21%3C/text%3E%3C/svg%3E" />
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;
+    background:#f5f6f8;font-family:Roboto,-apple-system,"Segoe UI",Inter,Arial,sans-serif;color:#14171f;
+  }
+  .card{
+    width:100%;max-width:430px;background:#fff;border-radius:16px;padding:26px 22px 22px;
+    box-shadow:0 10px 34px rgba(16,24,40,.10);
+  }
+  .badge{
+    width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:700;color:#fff;margin-bottom:16px;background:#e64340;
+  }
+  h1{margin:0 0 9px;font-size:20px;line-height:1.28;letter-spacing:-.2px}
+  p{margin:0 0 15px;font-size:14.5px;line-height:1.62;color:#5c6472}
+  .btn{
+    display:block;text-align:center;padding:14px;border-radius:11px;background:#e64340;color:#fff;
+    text-decoration:none;font-weight:700;font-size:15px;margin-top:6px;
+  }
+  .btn.ghost{background:#f1f2f5;color:#2a2f38}
+  .spin{
+    width:22px;height:22px;border-radius:50%;border:3px solid #e9ebef;border-top-color:#e64340;
+    animation:sp .8s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{margin-top:16px;font-size:12px;color:#8b929e;text-align:center}
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="badge" id="badge"><span class="spin"></span></div>
+    <h1 id="title">Checking your link…</h1>
+    <p id="note">One moment while we confirm the request.</p>
+    <div id="action"></div>
+    <div class="foot">21 Clubs · account security</div>
+  </div>
+<script>
+(function () {
+  var API = "https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games";
+  var token = (location.search.match(/[?&]t=([^&]+)/) || [])[1] || "";
+  var badge = document.getElementById("badge");
+  var title = document.getElementById("title");
+  var note = document.getElementById("note");
+  var action = document.getElementById("action");
+
+  function show(ok, heading, text, label, href, ghost) {
+    badge.innerHTML = ok ? "✓" : "!";
+    badge.style.background = ok ? "#16a34a" : "#b45309";
+    title.textContent = heading;
+    note.textContent = text;
+    action.innerHTML = "";
+    if (label && href) {
+      var a = document.createElement("a");
+      a.className = "btn" + (ghost ? " ghost" : "");
+      a.href = href;
+      a.textContent = label;
+      action.appendChild(a);
+    }
+  }
+
+  if (!token) {
+    show(false, "Invalid link", "This link is missing its code. Request a new one from the withdraw page.",
+      "Open withdraw", "https://21clubs.site/#/wallet/Withdraw");
+    return;
+  }
+
+  fetch(API + "/api/account/change?t=" + encodeURIComponent(token))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.code === 0 && j.data && j.data.ok) {
+        var label = j.data.label || "payout";
+        show(true, "Old " + label + " account removed",
+          "Your previous details are gone. Add the new " + label +
+          " account now — only one is allowed per player, so this is the only slot.",
+          "Add a new " + label + " account", j.data.addUrl || "https://21clubs.site/#/wallet/Withdraw");
+        return;
+      }
+      var reason = j && j.data && j.data.reason;
+      show(false, reason === "expired" ? "This link has expired" : reason === "used" ? "This link was already used" : "This link is not valid",
+        (j && j.msg) || "Request a new link from the withdraw page.",
+        "Open withdraw", "https://21clubs.site/#/wallet/Withdraw", true);
+    })
+    .catch(function () {
+      show(false, "Connection problem", "We could not reach the server. Check your connection and open the link again.",
+        "Retry", location.href, true);
+    });
+})();
+</script>
+</body>
+</html>

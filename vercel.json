@@ -1,0 +1,42 @@
+{
+  "framework": null,
+  "buildCommand": "echo static-site-no-build",
+  "installCommand": "echo static-site-no-install",
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.21clubs.site" }],
+      "destination": "https://21clubs.site/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/ar-wallet/:path*", "destination": "https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games/ar-wallet/:path*" },
+    { "source": "/usdt-pay", "destination": "/usdt-pay.html" },
+    { "source": "/account-change", "destination": "/account-change.html" },
+    { "source": "/reset-password", "destination": "/reset-password.html" },
+    { "source": "/support", "destination": "/support.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/ar-sw.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/data.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ]
+}

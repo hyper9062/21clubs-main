@@ -1,0 +1,71 @@
+# 21 Games — Apache rules (InfinityFree / cPanel / any shared host)
+# The site is a static single-page app; every API call goes to Supabase,
+# so nothing here needs PHP or a database.
+
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml          .svg
+  AddType font/woff2             .woff2
+  AddType font/woff              .woff
+  AddType audio/mpeg             .mp3
+  AddType application/json       .json
+  # the app config has no extension, and shared hosts serve those with an empty
+  # type, which makes the browser refuse to run it
+  <FilesMatch "^_key">
+    ForceType application/javascript
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  # the hashed asset files never change, so the browser may keep them forever
+  <FilesMatch "\.(js|css|png|jpg|jpeg|webp|gif|svg|mp3|ttf|woff2|woff|json)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # these keep their name, so they must be re-checked on every visit
+  <FilesMatch "(index\.html|auth21\.js|g21-sw\.js|ar-sw\.js|manifest\.webmanifest|manifest\.png)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  # assets edited IN PLACE after the original build (same URL, new content)
+  # must not be served from the year-long immutable cache above.
+  # Add any other in-place edited hashed asset here, by file name.
+  <FilesMatch "(index-Cn1MXCQf|index-DeYRFdIa|index-BJWeZESl|WinningTips-CJ19D1rA|index-C3u58uCu|index-gTj1YiPz|index-JXGzVEnq|index-C35gHfTa|index-Dwtvme9h|index-BDgOYvvQ|index-DQauiWQ7|index-Ds1lB5bt|index-nBuQvUhx)\.js$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # PWA install: the host's anti-bot gate skips image URLs but challenges
+  # .webmanifest/.json fetches (even the browser's native manifest fetch), so
+  # the manifest is linked as /manifest.png — the gate lets it through, and
+  # this internal rewrite hands back the real manifest with its JSON type.
+  # No ForceType: the host's WAF 403s a .png force-typed to JSON.
+  RewriteRule ^manifest\.png$ manifest.webmanifest [L]
+
+  # the cashier wallet API (UPI pay page, voucher uploads, c2c status) is
+  # called same-origin as /ar-wallet/* and lived behind a Vercel rewrite:
+  # forward it to the edge function, otherwise those pages 404 here
+  <IfModule mod_proxy.c>
+    RewriteRule ^ar-wallet/(.*)$ https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games/ar-wallet/$1 [P,QSA,L]
+  </IfModule>
+
+  # the old host answered these without the .html; keep the links players
+  # already have working (Vercel did this with rewrites in vercel.json)
+  RewriteRule ^support/?$ support.html [L]
+  RewriteRule ^reset-password/?$ reset-password.html [L]
+  RewriteRule ^usdt-pay/?$ usdt-pay.html [L]
+  RewriteRule ^account-change/?$ account-change.html [L]
+
+  # serve real files and folders as they are
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # everything else is a route of the app, hand it index.html
+  RewriteRule ^ index.html [L]
+</IfModule>

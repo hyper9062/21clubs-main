@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="174" viewBox="0 0 500 174">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#242f47"/>
+      <stop offset="0.55" stop-color="#1E2637"/>
+      <stop offset="1" stop-color="#141a29"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.9">
+      <stop offset="0" stop-color="#E4BA45" stop-opacity="0.32"/>
+      <stop offset="0.45" stop-color="#E4BA45" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#E4BA45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3D98B"/>
+      <stop offset="0.5" stop-color="#E4BA45"/>
+      <stop offset="1" stop-color="#C99B2A"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="174" fill="url(#bg)"/>
+  <rect width="500" height="174" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#E4BA45" stroke-width="1">
+    <line x1="-20" y1="150" x2="240" y2="-10"/>
+    <line x1="-20" y1="180" x2="300" y2="-10"/>
+    <line x1="330" y1="190" x2="520" y2="120"/>
+  </g>
+  <!-- headset motif -->
+  <g transform="translate(36,52)" stroke="url(#gold)" fill="none" stroke-linecap="round">
+    <path d="M0 30 C0 13 14 0 30 0 C46 0 60 13 60 30" stroke-width="7"/>
+    <rect x="-7" y="28" width="15" height="24" rx="6" fill="url(#gold)" stroke="none"/>
+    <rect x="52" y="28" width="15" height="24" rx="6" fill="url(#gold)" stroke="none"/>
+    <path d="M58 52 C58 62 48 66 38 66" stroke-width="5"/>
+    <rect x="31" y="61" width="14" height="9" rx="4.5" fill="url(#gold)" stroke="none"/>
+  </g>
+  <text x="118" y="76" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="34" font-weight="800" fill="url(#gold)" letter-spacing="1">21CLUBS</text>
+  <text x="120" y="100" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="13" fill="#FF6A5B" letter-spacing="4">SELF SERVICE</text>
+  <line x1="118" y1="116" x2="384" y2="116" stroke="#E4BA45" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="118" y="140" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="15" fill="#DDE3F0">24/7 Customer Support  •  Fast &amp; Secure</text>
+</svg>

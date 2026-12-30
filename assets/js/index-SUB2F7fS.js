@@ -1,0 +1,1 @@
+import{_ as e,E as n,F as c}from"./index-nBuQvUhx.js";const a={};function i(s,t){return n(),c("div")}const r=e(a,[["render",i],["__file","/home/jenkins/agent/workspace/AR048-Pages-india-91club/h5/src/views/main/PointDetail/index.vue"]]);export{r as default};

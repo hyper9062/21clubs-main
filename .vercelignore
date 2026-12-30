@@ -1,0 +1,4 @@
+# Never publish backend source or local env files
+supabase/
+.env
+.env.*

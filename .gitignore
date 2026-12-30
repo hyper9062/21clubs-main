@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+*.bak
+.DS_Store
+
+# never commit local env / build output
+.env
+.env.*
+dist/
+commitmsg-*.txt

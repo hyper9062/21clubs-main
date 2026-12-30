@@ -1,0 +1,9 @@
+21 Clubs cleaned package — security note
+
+The archive was checked for embedded credential values and common secret-key formats.
+No literal API secret, Supabase service-role key, private-key block, or admin_key value was found in the files.
+The application references server-side environment variables (for example SUPABASE_SERVICE_ROLE_KEY, RESEND_KEY, and BREVO_KEY); keep their actual values in the hosting/provider secret manager and never put them in frontend files.
+The admin_key is read from the Supabase g21_admin_settings table at runtime; the archive contains the lookup/validation code, not the database-stored value. To rotate or remove that live admin key, update/delete its database setting separately.
+
+Removed from this package:
+(No local credential/config files or repository history were present.)

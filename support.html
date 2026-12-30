@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F7F8FF">
+<title>Customer Service</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#F7F8FF;color:#333;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"Segoe UI",Arial,Roboto,"PingFang SC","Microsoft Yahei",sans-serif;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:500px;min-height:100vh;background:#F7F8FF}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;height:52px;padding:0 12px;background:#F7F8FF;border-bottom:.5px solid #e5e6eb}
+.nav .home{width:40px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.nav .home svg{width:24px;height:24px}
+.nav .title{flex:1;text-align:center;font-size:15px;font-weight:500;color:#333}
+.nav .lang{width:40px;text-align:right;font-size:12px;color:#333}
+/* banner */
+.banner{margin:12px 0;width:100%;overflow:hidden}
+.banner img{display:block;width:100%;height:auto}
+/* cards */
+.card{background:#fff;padding:14px 12px;margin-bottom:12px}
+.card h2{font-size:15px;font-weight:400;color:#333;margin-bottom:10px}
+.rows{list-style:none}
+.row{display:flex;align-items:center;min-height:54px;padding:2px 0;border-bottom:0.8px solid #E1E1E1;text-decoration:none;color:#333;cursor:pointer}
+.row:last-child{border-bottom:none}
+.row.hl{background:#FFF7E1;border-radius:8px}
+.row.hl .label{color:#8a6a12;font-weight:500}
+.row .icon{flex:none;width:30px;height:30px;margin-right:10px}
+.row .label{flex:1;font-size:14px;color:#333;line-height:1.3}
+.row .arrow{flex:none;width:16px;height:16px;opacity:.9}
+/* tips */
+.tips p{font-size:13px;color:#666;line-height:1.55;margin-bottom:6px}
+.tips p:last-child{margin-bottom:0}
+/* footer button */
+.footer{padding:14px 12px 30px}
+.btn{display:block;width:100%;height:46px;line-height:46px;text-align:center;background:#E4BA45;color:#fff;font-size:14px;font-weight:500;border:none;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:active{background:#d9ab35}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a class="home" href="https://21clubs.site/" target="_blank" aria-label="Home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+        <path d="M8.25 16.5V38.5H35.75V16.5L22 5.5L8.25 16.5Z" stroke="#333" stroke-width="3.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17.417 26.5833V38.4999H26.5837V26.5833H17.417Z" stroke="#333" stroke-width="3.66667" stroke-linejoin="round"/>
+        <path d="M8.25 38.5H35.75" stroke="#333" stroke-width="3.66667" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <div class="title">Self Service Center</div>
+    <div class="lang">EN</div>
+  </div>
+
+  <div class="banner">
+    <img src="/assets/support-banner.svg" alt="21CLUBS Self Service Center" width="500" height="174">
+  </div>
+
+  <div class="card">
+    <h2>Self Service</h2>
+    <ul class="rows">
+      <li class="row" id="forgot-row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <circle cx="22" cy="24" r="7" stroke="#E4BA45" stroke-width="3"/>
+          <path d="M27 29L40 42M35 37L40 32M38 40L43 35" stroke="#E4BA45" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="label">Forgot Password</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <text x="30" y="40" text-anchor="middle" font-size="30" font-weight="700" fill="#E4BA45">?</text>
+        </svg>
+        <span class="label">FAQ</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <rect x="14" y="19" width="32" height="22" rx="3" stroke="#E4BA45" stroke-width="3"/>
+          <circle cx="23" cy="28" r="3.5" stroke="#E4BA45" stroke-width="2.6"/>
+          <path d="M17.5 37.5C18.5 33.5 21 31.5 23 31.5C25 31.5 27.5 33.5 28.5 37.5" stroke="#E4BA45" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M33 26H40M33 33H40" stroke="#E4BA45" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="label">Retrieve Login ID Account</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <circle cx="22" cy="24" r="7" stroke="#E4BA45" stroke-width="3"/>
+          <path d="M27 29L40 42M35 37L40 32M38 40L43 35" stroke="#E4BA45" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="label">Reset Password ( with ID )</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <circle cx="22" cy="24" r="7" stroke="#E4BA45" stroke-width="3"/>
+          <path d="M27 29L40 42M35 37L40 32M38 40L43 35" stroke="#E4BA45" stroke-width="3" stroke-linecap="round"/>
+          <path d="M13 42C13 45 15 47 18 47H21" stroke="#E4BA45" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+        <span class="label">Reset Password ( without ID )</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <path d="M15 27C15 23 18 20 22 20H38C42 20 45 23 45 27V32C45 37 42 40 38 40C35 40 34 38 32 36H28C26 38 25 40 22 40C18 40 15 37 15 32Z" stroke="#E4BA45" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M21 28V34M18 31H24" stroke="#E4BA45" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="36" cy="29" r="1.8" fill="#E4BA45"/>
+          <circle cx="40" cy="33" r="1.8" fill="#E4BA45"/>
+        </svg>
+        <span class="label">Game Problems</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+      <li class="row" data-href="https://t.me/sarvice_21club">
+        <svg class="icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="#E4BA45" opacity="0.4"/>
+          <rect x="14" y="19" width="32" height="22" rx="3" stroke="#E4BA45" stroke-width="3"/>
+          <path d="M14 26H46" stroke="#E4BA45" stroke-width="2.6"/>
+          <path d="M20 34H29" stroke="#E4BA45" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="label">Change Withdrawal Account</span>
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5L10.5 8L6 12.5" stroke="#C8C9CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card tips">
+    <h2>Kind tips</h2>
+    <p>1.Please select the relevant query and submit it for review. After successful submission, the customer service specialist will handle it for you immediately.</p>
+    <p>2.After submitting for review, you can use [Question in progress] to view the review results of the work order you submitted.</p>
+  </div>
+
+  <div class="footer">
+    <a class="btn" href="https://t.me/sarvice_21club" target="_blank">Progress Query</a>
+  </div>
+</div>
+<script>
+// every support row opens the official Telegram channel
+document.querySelectorAll('.row').forEach(function (r) {
+  r.addEventListener('click', function () {
+    window.open(r.getAttribute('data-href'), '_blank');
+  });
+});
+// arriving from the login screen's "Forgot password": point at that row
+if (/[?&]from=forgot\b/.test(location.search)) {
+  var fr = document.getElementById('forgot-row');
+  if (fr) {
+    fr.classList.add('hl');
+    fr.scrollIntoView({ block: 'center' });
+  }
+}
+</script>
+</body>
+</html>

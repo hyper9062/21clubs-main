@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>21 Clubs — Complete your deposit</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 80% at 50% 0%,#2a0d0d 0%,#140808 60%,#0b0505 100%);
+    color:#fff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px}
+  .card{width:100%;max-width:400px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;padding:22px 18px 18px;backdrop-filter:blur(8px)}
+  h1{margin:0 0 2px;font-size:19px}
+  p.sub{margin:0 0 16px;color:#b9a9a9;font-size:13px;line-height:1.45}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .amt{font-size:30px;font-weight:700;letter-spacing:.5px}
+  .qrwrap{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;
+    padding:14px;margin:14px 0}
+  .qrwrap table,.qrwrap img{display:block;margin:0}
+  .box{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:12px;
+    padding:10px 12px;margin-bottom:10px}
+  .box label{display:block;font-size:11px;color:#c9b8b8;margin:0 0 4px}
+  .box .val{font-size:13.5px;word-break:break-all;line-height:1.4}
+  .box .val.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .copy{border:0;background:none;color:#e07b76;font-size:11.5px;font-weight:600;cursor:pointer;
+    padding:2px 0}
+  .copy:active{color:#ff9b97}
+  a.upi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;
+    border-radius:12px;background:rgba(230,67,64,.14);border:1px solid rgba(230,67,64,.35);
+    color:#ff9b97;font-size:14px;font-weight:600;text-decoration:none;margin:4px 0 14px}
+  a.upi:active{background:rgba(230,67,64,.24)}
+  label.f{font-size:12px;color:#c9b8b8;display:block;margin-bottom:6px}
+  input{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.35);color:#fff;padding:0 14px;font-size:15px;outline:none;margin-bottom:10px}
+  input:focus{border-color:#e64340;box-shadow:0 0 0 3px rgba(230,67,64,.18)}
+  button{width:100%;height:46px;border:0;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;
+    background:linear-gradient(180deg,#f0554f,#d02b26);color:#fff;margin-top:4px}
+  button:disabled{opacity:.6}
+  button.ghost{background:transparent;border:1px solid rgba(255,255,255,.16);color:#e8dcdc;font-weight:500;margin-top:10px}
+  .warn{display:none;margin:0 0 12px;font-size:12.5px;color:#ffd28a;background:rgba(255,184,0,.1);
+    border:1px solid rgba(255,184,0,.3);border-radius:10px;padding:9px 12px;line-height:1.4}
+  .msg{margin-top:12px;font-size:13px;line-height:1.4;padding:10px 12px;border-radius:10px;display:none}
+  .msg.ok{display:block;background:rgba(52,199,89,.14);color:#8ef0ae;border:1px solid rgba(52,199,89,.28)}
+  .msg.err{display:block;background:rgba(255,69,58,.13);color:#ffa8a3;border:1px solid rgba(255,69,58,.3)}
+  .done{font-size:26px;font-weight:700;color:#8ef0ae;text-align:center;margin:6px 0 2px}
+  .big{font-size:15px;font-weight:600;text-align:center;margin:8px 0 14px}
+  .timer{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>21 Clubs</h1>
+
+  <div id="loading">
+    <p class="sub">Loading your order…</p>
+  </div>
+
+  <div id="loginHint" class="warn" style="display:none">
+    Your session has expired. Log in on the main site and this page will pick it up
+    automatically. <a id="openSite" href="/" target="_blank" style="color:#ffd28a;font-weight:700;text-decoration:none">Open 21 Clubs</a>
+  </div>
+
+  <div id="missing" style="display:none">
+    <p class="sub">This order could not be found.</p>
+    <button onclick="location.href = location.origin + '/#/wallet/Recharge'">Make a new deposit</button>
+    <button class="ghost" onclick="location.href = location.origin + '/#/wallet'">Go to wallet</button>
+  </div>
+
+  <div id="pending" style="display:none">
+    <p class="sub" id="sub">Scan the QR with any UPI app (GPay, PhonePe, Paytm…)</p>
+    <div class="row">
+      <div class="amt" id="amt">₹0.00</div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:#c9b8b8">Pays in</div>
+        <div class="timer" style="font-size:17px;color:#ffd28a" id="count">--:--</div>
+      </div>
+    </div>
+    <div class="qrwrap"><div id="qr"></div></div>
+    <div class="box row">
+      <div style="min-width:0"><label>UPI ID</label><div class="val mono" id="vpa"></div></div>
+      <button class="copy" id="copyVpa">Copy</button>
+    </div>
+    <a class="upi" id="upiTap" href="#">Open in your UPI app</a>
+    <div class="warn" id="warn">The payment window has closed. If you already paid, enter your UTR below — the order can still be completed.</div>
+    <div class="box">
+      <div class="row"><label style="margin:0">Order number</label>
+        <span class="val mono" id="ord" style="font-size:12px"></span>
+        <button class="copy" id="copyOrd">Copy</button>
+      </div>
+    </div>
+    <label class="f">I have paid — enter the UTR / reference number</label>
+    <input id="utr" type="text" inputmode="numeric" autocomplete="off" placeholder="12-digit UTR from your UPI app">
+    <button id="utrBtn">Complete deposit</button>
+    <button class="ghost" id="cancelBtn">Cancel order</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div id="done" style="display:none">
+    <div class="done">Deposit completed</div>
+    <p class="big" id="doneAmt"></p>
+    <button onclick="location.href = location.origin + '/#/wallet'">Go to wallet</button>
+  </div>
+
+  <div id="cancelled" style="display:none">
+    <p class="sub">This order was cancelled. No money has been deducted.</p>
+    <button onclick="location.href = location.origin + '/#/wallet/Recharge'">Make a new deposit</button>
+  </div>
+
+  <div id="failed" style="display:none">
+    <p class="sub">This order was marked as failed. If you have already paid, enter the UTR below to complete it.</p>
+    <div class="amt" id="failAmt" style="text-align:center;margin:10px 0"></div>
+    <label class="f">UTR / reference number</label>
+    <input id="utr2" type="text" inputmode="numeric" autocomplete="off" placeholder="12-digit UTR from your UPI app">
+    <button id="utrBtn2">Resubmit UTR</button>
+    <button class="ghost" id="cancelBtn2">Cancel order</button>
+    <div id="msg2" class="msg"></div>
+  </div>
+</div>
+
+<script src="/assets/js/qrcode.js"></script>
+<script>
+(function () {
+  var EDGE = 'https://eegwskvmsiyecrjilldb.supabase.co/functions/v1/g21games'
+  var ORDER = new URLSearchParams(location.search).get('order') || ''
+  // the app token is re-read on EVERY request: a re-login on the main site
+  // rotates the session, and this page must pick up the new one without a reload
+  function getToken() {
+    try {
+      var t = localStorage.getItem('token') || localStorage.getItem('g21-token') || ''
+      return t === 'null' ? '' : t
+    } catch (e) { return '' }
+  }
+
+  var $ = function (id) { return document.getElementById(id) }
+  var VIEWS = ['loading', 'missing', 'pending', 'done', 'cancelled', 'failed']
+  function view(name) {
+    for (var i = 0; i < VIEWS.length; i++) {
+      $(VIEWS[i]).style.display = VIEWS[i] === name ? 'block' : 'none'
+    }
+  }
+  function msg(id, text, kind) {
+    var m = $(id)
+    m.textContent = text || ''
+    m.className = 'msg ' + (kind || '')
+  }
+  function setHint(on) {
+    var h = $('loginHint')
+    if (h) h.style.display = on ? 'block' : 'none'
+  }
+  function api(ep, body) {
+    return fetch(EDGE + '/api/webapi/' + ep, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'g21-token': getToken() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json() })
+  }
+  // the backend prints every timestamp in IST (UTC+5:30) as "YYYY-MM-DD HH:mm:ss"
+  function parseIst(s) { return new Date(String(s).replace(' ', 'T') + '+05:30') }
+  function fmtCount(ms) {
+    if (ms < 0) ms = 0
+    var t = Math.floor(ms / 1000)
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0')
+  }
+  function inr(n) {
+    return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  }
+
+  var ticker = null, poller = null
+  var deadlineMs = 0, skewMs = 0
+  var lastAmount = 0
+
+  function stopLoops() {
+    if (ticker) { clearInterval(ticker); ticker = null }
+    if (poller) { clearInterval(poller); poller = null }
+  }
+  function startTicker() {
+    if (ticker) clearInterval(ticker)
+    ticker = setInterval(function () {
+      var left = deadlineMs - Date.now() - skewMs
+      $('count').textContent = fmtCount(left)
+      if (left <= 0) {
+        clearInterval(ticker); ticker = null
+        $('warn').style.display = 'block'
+      }
+    }, 500)
+  }
+
+  function upiLink(vpa, amount, orderNo) {
+    return 'upi://pay?pa=' + encodeURIComponent(vpa) +
+      '&pn=' + encodeURIComponent('21 Clubs') +
+      '&am=' + amount +
+      '&cu=INR&tn=' + encodeURIComponent(orderNo)
+  }
+
+  function fillPending(d) {
+    $('sub').textContent = 'Scan the QR with any UPI app (GPay, PhonePe, Paytm…) and pay ' + inr(d.amount) + ' to complete the deposit.'
+    $('amt').textContent = inr(d.amount)
+    $('ord').textContent = d.orderNo
+    $('vpa').textContent = d.upiAccount
+    $('warn').style.display = 'none'
+    msg('msg', '', '')
+    var link = upiLink(d.upiAccount, d.amount, d.orderNo)
+    $('upiTap').href = link
+    var box = $('qr')
+    box.innerHTML = ''
+    try {
+      new QRCode(box, { text: link, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M })
+    } catch (e) {
+      box.innerHTML = '<div style="font:12px monospace;padding:8px;color:#111">' + link + '</div>'
+    }
+    deadlineMs = parseIst(d.addTime1).getTime()
+    skewMs = parseIst(d.serverTime).getTime() - Date.now()
+    startTicker()
+    if (poller) clearInterval(poller)
+    poller = setInterval(load, 20000)
+  }
+
+  function showDone(balance) {
+    stopLoops()
+    view('done')
+    $('doneAmt').textContent = balance
+      ? inr(lastAmount) + ' credited · New balance ' + inr(balance)
+      : inr(lastAmount) + ' credited to your wallet'
+  }
+
+  function render(d) {
+    lastAmount = Number(d.amount) || lastAmount
+    var st = Number(d.state)
+    if (st === 1) { showDone(0); return }
+    if (st === 6) { stopLoops(); view('cancelled'); return }
+    if (st === 2) {
+      stopLoops()
+      $('failAmt').textContent = inr(d.amount)
+      msg('msg2', '', '')
+      view('failed')
+      return
+    }
+    fillPending(d)
+    view('pending')
+  }
+
+  function load() {
+    if (!ORDER) { view('missing'); return }
+    // the order lookup needs no token (the order no in the URL is the
+    // capability), so the deposit screen renders even when the session is dead
+    api('GetLocalRechargeOrderInfoV3', { orderNo: ORDER }).then(function (res) {
+      var d = res && res.data
+      if (!d || String(d.orderNo || '') !== ORDER) { view('missing'); return }
+      render(d)
+    }).catch(function () {
+      if ($('pending').style.display !== 'none') msg('msg', 'Network error — check your connection.', 'err')
+      else view('loading')
+    })
+  }
+
+  function submitUtr(inputId, btnId, msgId) {
+    var utr = $(inputId).value.trim()
+    if (utr.length < 12) { msg(msgId, 'Please enter the correct UTR number (12 digits).', 'err'); return }
+    var btn = $(btnId)
+    btn.disabled = true
+    var old = btn.textContent
+    btn.textContent = 'Checking…'
+    api('ArUpiSubmitUtr', { orderNumber: ORDER, utr: utr }).then(function (res) {
+      btn.disabled = false
+      btn.textContent = old
+      if (!res || res.code !== 0) {
+        if (res && (res.code === 4 || res.code === 22)) { setHint(true); msg(msgId, 'Please log in on the main site first — this page picks it up automatically, then resubmit.', 'err'); return }
+        setHint(false)
+        msg(msgId, (res && res.msg) || 'Could not complete the order, please try again.', 'err'); return
+      }
+      setHint(false)
+      showDone(res.data && res.data.balance)
+    }).catch(function () {
+      btn.disabled = false
+      btn.textContent = old
+      msg(msgId, 'Network error — please try again.', 'err')
+    })
+  }
+
+  function cancelOrder(msgId) {
+    api('CancelRechargeOrder', { orderNo: ORDER }).then(function (res) {
+      if (!res || res.code !== 0) {
+        if (res && (res.code === 4 || res.code === 22)) { setHint(true); msg(msgId, 'Please log in on the main site first — this page picks it up automatically.', 'err'); return }
+        msg(msgId, (res && res.msg) || 'Could not cancel the order, please try again.', 'err'); return
+      }
+      stopLoops()
+      view('cancelled')
+    }).catch(function () {
+      msg(msgId, 'Network error — please try again.', 'err')
+    })
+  }
+
+  function copyBtn(id, sourceId) {
+    $(id).onclick = function () {
+      var t = $(sourceId).textContent
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { $(id).textContent = 'Copied' }, function () {})
+      }
+      setTimeout(function () { $(id).textContent = 'Copy' }, 1500)
+    }
+  }
+
+  $('utrBtn').onclick = function () { submitUtr('utr', 'utrBtn', 'msg') }
+  $('utrBtn2').onclick = function () { submitUtr('utr2', 'utrBtn2', 'msg2') }
+  $('cancelBtn').onclick = function () { cancelOrder('msg') }
+  $('cancelBtn2').onclick = function () { cancelOrder('msg2') }
+  copyBtn('copyVpa', 'vpa')
+  copyBtn('copyOrd', 'ord')
+
+  load()
+})()
+</script>
+</body>
+</html>
