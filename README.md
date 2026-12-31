@@ -12,7 +12,7 @@ gameplay data coming from the Supabase edge function `g21games`.
 
 ## Backend
 
-Edge base: `https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games`
+Edge base: `https://mynujxhukzcfhsrreqiw.supabase.co/functions/v1/g21games`
 
 It answers the platform API (`/api/webapi/*`, `/api/Lottery/*`) and the five lottery draws:
 `/WinGo/*`, `/K3/*`, `/D5/*`, `/TrxWinGo/*`, `/MotoRace/*`.

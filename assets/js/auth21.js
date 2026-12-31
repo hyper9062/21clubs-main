@@ -7,7 +7,7 @@
   window.__g21AuthLoaded = true
 
   var CFG = window.CONFIG || {}
-  var EDGE = CFG.VITE_API_URL || 'https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games'
+  var EDGE = CFG.VITE_API_URL || 'https://mynujxhukzcfhsrreqiw.supabase.co/functions/v1/g21games'
   var SUPA = EDGE.replace(/\/functions\/v1\/.*$/, '')
   var SITE = location.origin
 

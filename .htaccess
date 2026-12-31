@@ -51,7 +51,7 @@ AddDefaultCharset UTF-8
   # called same-origin as /ar-wallet/* and lived behind a Vercel rewrite:
   # forward it to the edge function, otherwise those pages 404 here
   <IfModule mod_proxy.c>
-    RewriteRule ^ar-wallet/(.*)$ https://mynujxhukzcfhsrregiw.supabase.co/functions/v1/g21games/ar-wallet/$1 [P,QSA,L]
+    RewriteRule ^ar-wallet/(.*)$ https://mynujxhukzcfhsrreqiw.supabase.co/functions/v1/g21games/ar-wallet/$1 [P,QSA,L]
   </IfModule>
 
   # the old host answered these without the .html; keep the links players
