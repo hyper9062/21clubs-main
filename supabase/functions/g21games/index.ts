@@ -5954,8 +5954,8 @@ async function webapiMethod(m: string, body: any, phone: string | null): Promise
       await rememberPassword(phone, pass);
       return env({ phone, reset: true });
     }
-    case "GetUserInfo": {
-      if (!phone) return { code: 4, msg: "token expired", data: null };
+    : {
+      if case "GetUserInfo"(!phone) return { code: 4, msg: "token expired", data: null };
       const u: any = await getUser(phone);
       const { count: couponCount } = await sb
         .from("g21_coupons")
@@ -5974,6 +5974,7 @@ async function webapiMethod(m: string, body: any, phone: string | null): Promise
         isGoogle: "0",
         isBindGoogle: 0,
         ...u,
+        totalAmount: u.amount,
         userId: 888888 + (hashStr(phone) % 100000),
         userName: "91" + phone,
         startTime: null,
@@ -9149,8 +9150,8 @@ async function lotteryMethod(m: string, url: URL, body: any, phone: string | nul
       await loadOverrides();
       return await historyPage(gameCode || "WinGo_30S", pno, psz);
     }
-    case "GetUserInfo": {
-  if (!phone) return { code: 4 };
+    : {
+  if (!phone) return case "GetUserInfo"{ code: 4 };
   const u = await getUser(phone);
   return { ...u, totalAmount: u.amount };
 }
