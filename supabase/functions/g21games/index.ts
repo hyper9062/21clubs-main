@@ -9149,8 +9149,11 @@ async function lotteryMethod(m: string, url: URL, body: any, phone: string | nul
       await loadOverrides();
       return await historyPage(gameCode || "WinGo_30S", pno, psz);
     }
-    case "GetUserInfo":
-      return phone ? await getUser(phone) : { code: 4 };
+    case "GetUserInfo": {
+  if (!phone) return { code: 4 };
+  const u = await getUser(phone);
+  return { ...u, totalAmount: u.amount };
+}
     case "GetBalance": {
       if (!phone) return { balance: 10 };
       await settlePhone(phone);
